@@ -8,10 +8,9 @@ using WayOfTheForce.Web.ViewModels;
 
 namespace WayOfTheForce.Web.Controllers;
 
-// The holocron archive is curated: adding, editing and removing need a
-// signed-in member. Only the list stays open to everyone.
-[Authorize]
-public class HolocronsController : Controller
+// The holocron archive is curated by its Keepers: adding, editing and removing
+// need the Keeper role. Only the list stays open to everyone.
+[Authorize(Roles = "Keeper")]public class HolocronsController : Controller
 {
     private readonly WayOfTheForceContext _context;
 

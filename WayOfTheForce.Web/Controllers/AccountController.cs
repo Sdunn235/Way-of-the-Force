@@ -87,6 +87,14 @@ public class AccountController : Controller
         return LocalRedirect(returnUrl ?? "/");
     }
 
+        // GET /Account/AccessDenied — where [Authorize(Roles = "Keeper")] sends a
+    // member who IS signed in but isn't a Keeper. Identity's own default,
+    // the same way a stranger is sent to /Account/Login.
+    public IActionResult AccessDenied()
+    {
+        return View();
+    }
+
     // POST /Account/Logout. A POST, never a link: any page on the internet
     // can make a browser send a GET.
     [HttpPost]

@@ -8,9 +8,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace WayOfTheForce.Web.Controllers;
 
-// Changing a creed needs a signed-in member: every action, POSTs included,
-// and any added later. The two that only read open themselves up.
-[Authorize]
+// Changing a creed is for Keepers: every action, POSTs included, and any
+// added later. The two that only read open themselves up with [AllowAnonymous].
+[Authorize(Roles = "Keeper")]
 public class CreedsController : Controller
 {
     private readonly WayOfTheForceContext _context;
