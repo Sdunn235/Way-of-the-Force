@@ -23,5 +23,8 @@
 else
 {
     <p class="text-muted text-center">No creeds recorded yet.</p>
-    <p class="text-center"><a asp-action="Create" class="btn btn-primary">＋ Add the first creed</a></p>
+    @if (User.IsInRole("Keeper"))
+    {
+        <p class="text-center"><a asp-action="Create" class="btn btn-primary">＋ Add the first creed</a></p>
+    }
 }

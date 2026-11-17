@@ -43,10 +43,13 @@
                             <a class="nav-link" asp-area="" asp-controller="Creeds"
                             asp-action="Index">Creeds</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Creeds"
-                            asp-action="Create">Add Creed</a>
-                        </li>
+                        @if (User.IsInRole("Keeper"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Creeds"
+                                asp-action="Create">Add Creed</a>
+                            </li>
+                        }
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Holocrons"
                             asp-action="Index">Holocrons</a>

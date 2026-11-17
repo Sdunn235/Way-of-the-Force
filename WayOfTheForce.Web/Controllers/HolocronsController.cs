@@ -10,7 +10,8 @@ namespace WayOfTheForce.Web.Controllers;
 
 // The holocron archive is curated by its Keepers: adding, editing and removing
 // need the Keeper role. Only the list stays open to everyone.
-[Authorize(Roles = "Keeper")]public class HolocronsController : Controller
+[Authorize(Roles = "Keeper")]
+public class HolocronsController : Controller
 {
     private readonly WayOfTheForceContext _context;
 
