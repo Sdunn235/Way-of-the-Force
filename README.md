@@ -11,8 +11,16 @@ Development at WCTC.
 - Browse every creed, with its beliefs, homeworld, and lean toward the light or dark side
 - Open a creed to see its holocrons and any other creeds that share its homeworld
 - Browse the whole holocron archive in one list
-- Add, edit, and remove creeds and holocrons
+- Keepers can add, edit, and remove creeds and holocrons
 - Switch the whole site between Light, Grey, and Dark Side themes from the front page
+
+## Who can change the archive
+
+Anyone can read every creed and holocron. Changing them needs the **Keeper**
+role. Keepers curate the archive, the way Wookieepedia's holocron keepers held
+them. The role is created when the app starts and given to the member whose
+email is in the `Admin:Email` setting (user secrets locally, an `Admin__Email`
+app setting on Azure). No email or password is in the code.
 
 ## The three things I fixed for the midterm
 
