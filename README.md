@@ -45,3 +45,16 @@ connection string lives in user secrets, not in this repo. From the
     dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your connection string>"
     dotnet ef database update
     dotnet watch
+
+## API
+
+| Method | Address | Who | Answers |
+|---|---|---|---|
+| GET | `/api/creeds` | anyone | every creed, with a holocron count |
+| GET | `/api/creeds/{id}` | anyone | one creed and its holocrons; 404 if not on file |
+| GET | `/api/creeds/count` | anyone | `{ "count": N }` (minimal API in Program.cs) |
+| POST | `/api/creeds` | Keepers | 201 and the new creed; 400 if the input breaks a rule |
+| DELETE | `/api/creeds/{id}` | Keepers | 204; 404 if not on file |
+
+Signed out, a write gets 401. Signed in without the Keeper role, it gets 403.
+Test it from `/api-tester.html`.
