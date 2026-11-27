@@ -48,6 +48,10 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+// Week 13: a minimal API. No controller — one address, one lambda.
+// The context is handed to the lambda the same way a controller gets it.
+app.MapGet("/api/creeds/count", async (WayOfTheForceContext db) =>
+    new { count = await db.Creeds.CountAsync() });
 
 app.Run();
 
