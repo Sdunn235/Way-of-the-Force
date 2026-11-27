@@ -48,6 +48,45 @@ public class CreedsApiController : ControllerBase
         return ToDetailsDto(creed);
     }
 
+    // POST /api/creeds — Keepers only (no [AllowAnonymous]).
+    // [ApiController] has already checked CreedInput's rules: a bad body is a 400
+    // before this line runs. Answers 201 with a Location of /api/creeds/{id}.
+    [HttpPost]
+    public async Task<ActionResult<CreedDetailsDto>> Create(CreedInput input)
+    {
+        var creed = new Creeds
+        {
+            CreedName = input.CreedName,
+            Creed = input.Creed,
+            Homeworld = input.Homeworld,
+            Affinity = input.Affinity,
+            IsFriendly = input.IsFriendly
+        };
+
+        _context.Creeds.Add(creed);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetOne), new { id = creed.Id }, ToDetailsDto(creed));
+    }
+
+    // DELETE /api/creeds/5 — Keepers only. Its holocrons go with it, same as the page.
+    // 204 means done, nothing to send back; a creed that isn't there is a 404.
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var creed = await _context.Creeds.FindAsync(id);
+        if (creed == null)
+        {
+            return NotFound();
+        }
+
+        _context.Creeds.Remove(creed);
+        await _context.SaveChangesAsync();
+        return NoContent();
+    }
+
+    // model → DTO, built by hand
+
     private static CreedDto ToDto(Creeds creed) => new CreedDto
     {
         Id = creed.Id,

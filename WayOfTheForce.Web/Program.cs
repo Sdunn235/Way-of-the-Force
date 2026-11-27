@@ -31,8 +31,10 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");
 }
 
-// An empty 404 becomes the Missing page, keeping the 404 status code.
-app.UseStatusCodePagesWithReExecute("/Home/Missing");
+// People get the Missing page; programs under /api get the bare status
+// (a 401 or 403 a program can read, not a page of HTML).
+app.UseWhen(context => !context.Request.Path.StartsWithSegments("/api"),
+    branch => branch.UseStatusCodePagesWithReExecute("/Home/Missing"));
 
 app.UseRouting();
 
