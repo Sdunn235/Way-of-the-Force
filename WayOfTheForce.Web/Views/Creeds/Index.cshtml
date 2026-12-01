@@ -9,6 +9,40 @@
     <p>@Model.Count creed@(Model.Count == 1 ? "" : "s") in the Star Wars archive.</p>
 </div>
 
+@if (User.IsInRole("Keeper"))
+{
+    <form id="quick-add" class="card card-body mb-3">
+        <h2 class="h5">Quick add</h2>
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label" for="qa-name">Name</label>
+                <input id="qa-name" name="creedName" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="qa-creed">Beliefs</label>
+                <input id="qa-creed" name="creed" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="qa-home">Homeworld</label>
+                <input id="qa-home" name="homeworld" class="form-control" />
+            </div>
+            <div class="col-md-1">
+                <label class="form-label" for="qa-aff">Affinity</label>
+                <input id="qa-aff" name="affinity" type="number" class="form-control" />
+            </div>
+            <div class="col-md-1 form-check ms-2">
+                <input id="qa-friendly" name="isFriendly" type="checkbox" class="form-check-input" />
+                <label class="form-check-label" for="qa-friendly">Friendly</label>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-primary">Add</button>
+            </div>
+        </div>
+        <ul id="quick-add-errors" class="text-danger small mt-2 mb-0"></ul>
+        <ul id="added" class="small mt-2 mb-0"></ul>
+    </form>
+}
+
 @if (Model.Count > 0)
 {
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
