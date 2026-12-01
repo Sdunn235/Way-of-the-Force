@@ -24,11 +24,19 @@
             <li>The Force: @forceLean (@Model.Affinity)</li>
             <li>Friendly: @(Model.IsFriendly ? "Yes" : "No")</li>
         </ul>
+
         @if (onListPage)
         {
-            <button type="button" class="btn btn-sm btn-outline-secondary show-related mt-3">Show holocrons</button>
+            <div class="d-flex gap-2 mt-3">
+                <button type="button" class="btn btn-sm btn-outline-secondary show-related">Show holocrons</button>
+                @if (User.IsInRole("Keeper"))
+                {
+                    <button type="button" class="btn btn-sm btn-outline-danger remove">Remove</button>
+                }
+            </div>
             <ul class="related list-unstyled small mt-2 mb-0"></ul>
         }
+
     </div>
     <div class="card-footer d-flex justify-content-between">
         @if (onListPage)
