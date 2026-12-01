@@ -14,7 +14,7 @@
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
         @foreach (var creed in Model)
         {
-            <div class="col">
+            <div class="col" data-id="@creed.Id">
                 <partial name="_CreedCard" model="creed" />
             </div>
         }
@@ -27,4 +27,8 @@ else
     {
         <p class="text-center"><a asp-action="Create" class="btn btn-primary">＋ Add the first creed</a></p>
     }
+}
+
+@section Scripts {
+    <script src="~/js/list.js" asp-append-version="true"></script>
 }
