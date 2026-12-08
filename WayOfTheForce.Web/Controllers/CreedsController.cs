@@ -75,6 +75,8 @@ public class CreedsController : Controller
         _context.Creeds.Add(newCreed);
         _context.SaveChanges();
 
+        // TempData survives the redirect; ViewData would die with this request.
+        TempData["Message"] = $"{newCreed.CreedName} is now in the archive.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -112,6 +114,7 @@ public class CreedsController : Controller
             {
                 _context.Update(creeds);
                 await _context.SaveChangesAsync();
+                TempData["Message"] = $"The record for {creeds.CreedName} is corrected.";
             }
             catch (DbUpdateConcurrencyException)
             {
@@ -158,6 +161,7 @@ public class CreedsController : Controller
         if (creeds != null)
         {
             _context.Creeds.Remove(creeds);
+            TempData["Message"] = $"{creeds.CreedName} has been removed from the archive.";
         }
 
         await _context.SaveChangesAsync();

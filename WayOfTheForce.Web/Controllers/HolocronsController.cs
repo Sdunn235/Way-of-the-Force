@@ -60,6 +60,7 @@ public class HolocronsController : Controller
         _context.Holocrons.Add(form.Holocron);
         await _context.SaveChangesAsync();
 
+        TempData["Message"] = $"{form.Holocron.Title} is archived.";
         return RedirectToAction("Details", "Creeds", new { id = form.Holocron.CreedId });
     }
 
@@ -107,6 +108,7 @@ public class HolocronsController : Controller
         {
             _context.Update(form.Holocron);
             await _context.SaveChangesAsync();
+            TempData["Message"] = $"The record for {form.Holocron.Title} is corrected.";
         }
         catch (DbUpdateConcurrencyException)
         {
@@ -149,6 +151,7 @@ public class HolocronsController : Controller
         {
             _context.Holocrons.Remove(holocron);
             await _context.SaveChangesAsync();
+            TempData["Message"] = $"{holocron.Title} has been removed from the archive.";
         }
 
         return RedirectToAction(nameof(Index));
