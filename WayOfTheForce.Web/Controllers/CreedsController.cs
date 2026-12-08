@@ -14,12 +14,13 @@ namespace WayOfTheForce.Web.Controllers;
 public class CreedsController : Controller
 {
     private readonly WayOfTheForceContext _context;
+    private const int PageSize = 3;   // 8 creeds → 3 pages
     public CreedsController(WayOfTheForceContext context)
     {
         _context = context;
     }
-    [AllowAnonymous]
-    public IActionResult Index(string? search, string? status)
+        [AllowAnonymous]
+    public IActionResult Index(string? search, string? status, int page = 1)
     {
         // Nothing runs yet: this builds the query, and each Where adds to it.
         // Include loads the Holocrons in the same query so each card can show its count.
@@ -45,13 +46,29 @@ public class CreedsController : Controller
             creeds = creeds.Where(c => !c.IsFriendly);
         }
 
+        // Count what matched, before cutting it down to one page.
+        var total = creeds.Count();
+        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize));
+
+        // Anyone can type a page number; a negative Skip is an error on SQL Server.
+        page = Math.Clamp(page, 1, totalPages);
+
         return View(new CreedListViewModel
         {
-            Creeds = creeds.OrderBy(c => c.CreedName).ToList(),   // the query runs here, once
+            // Sort before you cut, or a creed can land on two pages or none.
+            Creeds = creeds
+                .OrderBy(c => c.CreedName)
+                .Skip((page - 1) * PageSize)
+                .Take(PageSize)
+                .ToList(),
             Search = search,
-            Status = status
+            Status = status,
+            Page = page,
+            TotalPages = totalPages,
+            TotalCount = total
         });
     }
+    
     [AllowAnonymous]
     public IActionResult Details(int id)
     {

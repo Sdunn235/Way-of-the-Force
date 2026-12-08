@@ -9,7 +9,7 @@
 
 <div class="text-center mb-4">
     <h1 class="display-4">Creeds of the Galaxy</h1>
-    <p>@Model.Creeds.Count creed@(Model.Creeds.Count == 1 ? "" : "s") in the Star Wars archive.</p>
+    <p>@Model.TotalCount creed@(Model.TotalCount == 1 ? "" : "s") in the Star Wars archive.</p>
 </div>
 
 @if (User.IsInRole("Keeper"))
@@ -86,6 +86,21 @@ else
     {
         <p class="text-center"><a asp-action="Create" class="btn btn-primary">＋ Add the first creed</a></p>
     }
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="mt-2 mb-4" aria-label="Pages">
+        <ul class="pagination justify-content-center">
+            @for (var p = 1; p <= Model.TotalPages; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-route-page="@p" asp-route-search="@Model.Search"
+                       asp-route-status="@Model.Status">@p</a>
+                </li>
+            }
+        </ul>
+    </nav>
 }
 
 @section Scripts {
