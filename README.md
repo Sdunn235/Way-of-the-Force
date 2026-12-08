@@ -28,6 +28,19 @@ app setting on Azure). No email or password is in the code.
 2. Each card showed a hand-typed holocron total beside the real count, and the two disagreed. Cards now show only the real count.
 3. Cards showed a bare Force Affinity number, had two links to the same page, and ran in one long column. They now say what the number means, have one link, and sit in a grid that stacks on a phone.
 
+## Finding a creed
+
+The Creeds page has a search box and a Friendly/Hostile filter. Both are a
+GET, so a search is a URL (`/Creeds?search=sith&status=hostile`) that can be
+bookmarked. The search looks in a creed's name, beliefs and homeworld.
+
+The list comes three to a page, sorted by name, and every page link keeps
+the search and filter. A page number out of range shows the nearest real page.
+
+After a Keeper adds, edits or removes a creed or a holocron, the next page
+says what changed. The list query lives in `Services/CreedService.cs`, behind
+`ICreedService`, registered in `Program.cs` with `AddScoped`.
+
 ## Built with
 
 ASP.NET Core MVC (.NET 10), Entity Framework Core, SQL Server, Bootstrap, and Bootswatch themes.

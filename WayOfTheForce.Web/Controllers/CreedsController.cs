@@ -1,3 +1,4 @@
+using WayOfTheForce.Web.Services;
 using System.Diagnostics;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -14,61 +15,20 @@ namespace WayOfTheForce.Web.Controllers;
 public class CreedsController : Controller
 {
     private readonly WayOfTheForceContext _context;
-    private const int PageSize = 3;   // 8 creeds → 3 pages
-    public CreedsController(WayOfTheForceContext context)
+    private readonly ICreedService _creeds;
+
+    // The context still serves Details, Create, Edit and Delete; the list comes from the service.
+    public CreedsController(WayOfTheForceContext context, ICreedService creeds)
     {
         _context = context;
+        _creeds = creeds;
     }
         [AllowAnonymous]
     public IActionResult Index(string? search, string? status, int page = 1)
     {
-        // Nothing runs yet: this builds the query, and each Where adds to it.
-        // Include loads the Holocrons in the same query so each card can show its count.
-        var creeds = _context.Creeds
-            .Include(c => c.Holocrons)
-            .AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            // Homeworld is nullable: a creed can have no known homeworld.
-            creeds = creeds.Where(c => c.CreedName.Contains(search)
-                                    || c.Creed.Contains(search)
-                                    || (c.Homeworld != null && c.Homeworld.Contains(search)));
-        }
-
-        // The dropdown sends a word; IsFriendly is a bool. The if turns one into the other.
-        if (status == "friendly")
-        {
-            creeds = creeds.Where(c => c.IsFriendly);
-        }
-        else if (status == "hostile")
-        {
-            creeds = creeds.Where(c => !c.IsFriendly);
-        }
-
-        // Count what matched, before cutting it down to one page.
-        var total = creeds.Count();
-        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize));
-
-        // Anyone can type a page number; a negative Skip is an error on SQL Server.
-        page = Math.Clamp(page, 1, totalPages);
-
-        return View(new CreedListViewModel
-        {
-            // Sort before you cut, or a creed can land on two pages or none.
-            Creeds = creeds
-                .OrderBy(c => c.CreedName)
-                .Skip((page - 1) * PageSize)
-                .Take(PageSize)
-                .ToList(),
-            Search = search,
-            Status = status,
-            Page = page,
-            TotalPages = totalPages,
-            TotalCount = total
-        });
+        return View(_creeds.GetList(search, status, page));
     }
-    
+
     [AllowAnonymous]
     public IActionResult Details(int id)
     {

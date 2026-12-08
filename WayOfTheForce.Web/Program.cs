@@ -1,3 +1,4 @@
+using WayOfTheForce.Web.Services;
 using WayOfTheForce.Web.Data;
 using WayOfTheForce.Web.Models;
 using Microsoft.AspNetCore.Identity;
@@ -15,6 +16,12 @@ builder.Services.AddDbContext<WayOfTheForceContext>(options =>
 // The members live in WayOfTheForceContext, in the same database as the creeds.
 builder.Services.AddIdentity<ArchiveMember, IdentityRole>()
     .AddEntityFrameworkStores<WayOfTheForceContext>();
+
+// Week 15: when anything asks for an ICreedService, hand it a CreedService.
+// Scoped means one per request, the same lifetime AddDbContext gives the context
+// this service holds.
+builder.Services.AddScoped<ICreedService, CreedService>();
+
 
 var app = builder.Build();
 
