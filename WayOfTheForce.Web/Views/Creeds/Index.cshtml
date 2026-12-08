@@ -1,12 +1,15 @@
-﻿@model List<Creeds>
+﻿@model CreedListViewModel
 
 @{
     ViewData["Title"] = "Creeds of the Galaxy";
+
+    // Something was typed or picked, so an empty list means "no match", not "empty archive".
+    var searching = !string.IsNullOrWhiteSpace(Model.Search) || !string.IsNullOrEmpty(Model.Status);
 }
 
 <div class="text-center mb-4">
     <h1 class="display-4">Creeds of the Galaxy</h1>
-    <p>@Model.Count creed@(Model.Count == 1 ? "" : "s") in the Star Wars archive.</p>
+    <p>@Model.Creeds.Count creed@(Model.Creeds.Count == 1 ? "" : "s") in the Star Wars archive.</p>
 </div>
 
 @if (User.IsInRole("Keeper"))
@@ -43,16 +46,38 @@
     </form>
 }
 
-@if (Model.Count > 0)
+@* Week 15: a GET form, so a search is a URL: /Creeds?search=sith&status=friendly *@
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input type="search" name="search" value="@Model.Search" class="form-control"
+               placeholder="Name, beliefs or homeworld" aria-label="Search the archive" />
+    </div>
+    <div class="col-md-4">
+        <select name="status" class="form-select" aria-label="Filter by friendliness">
+            <option value="">Every creed</option>
+            <option value="friendly" selected="@(Model.Status == "friendly")">Friendly</option>
+            <option value="hostile" selected="@(Model.Status == "hostile")">Hostile</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-secondary w-100">Search</button>
+    </div>
+</form>
+
+@if (Model.Creeds.Count > 0)
 {
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
-        @foreach (var creed in Model)
+        @foreach (var creed in Model.Creeds)
         {
             <div class="col" data-id="@creed.Id">
                 <partial name="_CreedCard" model="creed" />
             </div>
         }
     </div>
+}
+else if (searching)
+{
+    <p class="text-muted text-center">Nothing in the archive matches that.</p>
 }
 else
 {
